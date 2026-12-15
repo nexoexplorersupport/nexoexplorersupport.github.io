@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexo Explorer para Android. Organiza archivos y favoritos, abre documentos, reproduce música y video y transfiere archivos por Wi-Fi.">
+  <meta name="theme-color" content="#f8f8f3">
+  <title>Nexo Explorer · Gestor de archivos para Android</title>
+  <link rel="icon" href="assets/nexo-icon.png" type="image/png">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f8f3;
+      --ink: #121d2e;
+      --muted: #4e5a6a;
+      --line: #d9dedc;
+      --blue: #1748d4;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #7e53dd; outline-offset: 5px; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p, figure { margin: 0; }
+    section[id] { scroll-margin-top: 1rem; }
+
+    .wrap { width: min(100% - clamp(2rem, 9vw, 9rem), 78rem); margin-inline: auto; }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 5.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.125rem; font-weight: 750; text-decoration: none; }
+    .brand img { width: 2.125rem; height: 2.125rem; }
+    .nav { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem clamp(1rem, 3vw, 2.5rem); }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .94rem; }
+    .nav a:hover, .text-link:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .25em; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .98fr);
+      gap: clamp(2rem, 5vw, 5.5rem);
+      align-items: stretch;
+      padding-block: 1.5rem 4.5rem;
+    }
+    .hero-copy { align-self: center; padding-block: clamp(2.25rem, 6vw, 5.4rem); }
+    .platform { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 {
+      margin-top: 1.1rem;
+      font-size: clamp(3.35rem, 6.4vw, 7.15rem);
+      font-weight: 760;
+      line-height: .97;
+      letter-spacing: -.071em;
+    }
+    h1 span { display: block; color: var(--blue); }
+    .intro { max-width: 32rem; margin-top: 1.6rem; color: var(--muted); font-size: clamp(1.075rem, 1.65vw, 1.28rem); line-height: 1.6; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.8rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      min-height: 3.2rem;
+      padding: .75rem 1.16rem;
+      border-radius: .65rem;
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .button:hover { background: #1037ab; }
+    .play { width: .85rem; height: .95rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    .text-link { text-underline-offset: .23em; font-weight: 650; }
+
+    .visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: clamp(31rem, 43vw, 38rem);
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      background: radial-gradient(ellipse at 72% 14%, #4c76f5, transparent 68%), #143ab4;
+    }
+    .visual::before, .visual::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 105%;
+      aspect-ratio: 1;
+      border: 1px solid #ffffff42;
+      border-radius: 50%;
+      transform: translate(19%, 8%);
+    }
+    .visual::after { width: 82%; }
+    .phone {
+      width: min(49%, 17.75rem);
+      padding: .46rem;
+      border: 1px solid #6b85cc;
+      border-radius: 1.65rem;
+      background: #111b32;
+      box-shadow: 0 27px 48px #071a6f99, 0 0 0 1px #142554;
+      transform: rotate(-9deg);
+    }
+    .phone img { width: 100%; height: auto; border-radius: 1.16rem; background: #fff; }
+
+    .features { padding-block: 3rem 5.25rem; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(2rem, 4.2vw, 3.65rem); line-height: 1.08; letter-spacing: -.052em; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      list-style: none;
+      padding: 0;
+      margin: 1.9rem 0 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .feature { padding: 1.85rem 1.65rem 2rem; }
+    .feature:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line); }
+    .feature:nth-child(n + 4) { border-top: 1px solid var(--line); }
+    .feature h3 { display: flex; align-items: baseline; gap: .66rem; font-size: 1.2rem; line-height: 1.35; letter-spacing: -.025em; }
+    .feature h3::before {
+      content: "";
+      flex: 0 0 .64rem;
+      height: .64rem;
+      align-self: center;
+      border-radius: .15rem;
+      background: var(--accent, var(--blue));
+    }
+    .feature p { margin: .55rem 0 0 1.3rem; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+    .feature:nth-child(2) { --accent: #8b42bf; }
+    .feature:nth-child(3) { --accent: #087b69; }
+    .feature:nth-child(4) { --accent: #aa6900; }
+    .feature:nth-child(5) { --accent: #b44a58; }
+    .feature:nth-child(6) { --accent: #3d6485; }
+
+    .support { background: #111d35; color: #f7f8ff; }
+    .support-inner { padding-block: clamp(2.4rem, 6vw, 4rem); }
+    .support h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); }
+    .support p { margin-top: .65rem; color: #c9d4ee; line-height: 1.6; }
+    .support-links { display: flex; flex-wrap: wrap; gap: .8rem 2rem; margin-top: 1.2rem; }
+    .support a:hover { color: #adc5ff; }
+
+    @media (max-width: 60rem) {
+      .hero { gap: 1.75rem; }
+      .visual { min-height: 27rem; }
+      .phone { width: min(57%, 15rem); }
+      .feature { padding-inline: 1.05rem; }
+    }
+    @media (max-width: 46rem) {
+      .header { min-height: 4.5rem; }
+      .hero { grid-template-columns: 1fr; padding-block: .25rem 3rem; }
+      .hero-copy { padding-block: 2.9rem .45rem; }
+      h1 { font-size: clamp(3.25rem, 10vw, 5.4rem); }
+      .intro { margin-top: 1.15rem; }
+      .visual { min-height: 0; padding-block: 2.35rem; }
+      .phone { width: min(53%, 15rem); }
+      .features { padding-block: 2.7rem 3.5rem; }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature:not(:nth-child(3n + 1)) { border-left: 0; }
+      .feature:nth-child(even) { border-left: 1px solid var(--line); }
+      .feature:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 28rem) {
+      .header { align-items: flex-start; flex-direction: column; justify-content: center; gap: .6rem; padding-block: .75rem; }
+      .brand img { width: 1.75rem; height: 1.75rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature:nth-child(even) { border-left: 0; }
+      .feature + .feature { border-top: 1px solid var(--line); }
+      .feature { padding: 1.15rem .1rem 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap header" id="inicio">
+    <a class="brand" href="#inicio"><img src="assets/nexo-icon.png" width="34" height="34" alt="">Nexo Explorer</a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#funciones">Funciones</a>
+      <a href="#soporte">Soporte</a>
+      <a href="https://nexoexplorersupport.github.io/nexo-privacy-policy/">Privacidad</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="platform">Gestor de archivos para Android</p>
+        <h1 id="titulo">Tus archivos, <span>a tu manera.</span></h1>
+        <p class="intro">Organiza tus carpetas, guarda tus favoritos y abre documentos, fotos, música y video desde Nexo Explorer.</p>
+        <div class="actions">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.osval.nexoexplorer"><span class="play" aria-hidden="true"></span>Ver en Google Play</a>
+          <a class="text-link" href="#funciones">Ver funciones</a>
+        </div>
+      </div>
+      <figure class="visual">
+        <div class="phone"><img src="assets/nexo-library.jpg" width="1080" height="2340" fetchpriority="high" alt="Pantalla de Nexo Explorer con el resumen del almacenamiento y las carpetas de la biblioteca, incluida Favoritos."></div>
+      </figure>
+    </section>
+
+    <section class="features" id="funciones" aria-labelledby="titulo-funciones">
+      <h2 id="titulo-funciones">Funciones de Nexo Explorer</h2>
+      <ul class="feature-grid">
+        <li class="feature"><h3>Explorador de archivos</h3><p>Busca, copia, mueve y organiza archivos y carpetas del teléfono.</p></li>
+        <li class="feature"><h3>Visores integrados</h3><p>Abre imágenes y documentos como PDF desde el explorador.</p></li>
+        <li class="feature"><h3>Audio y video</h3><p>Reproduce música y videos guardados en el dispositivo.</p></li>
+        <li class="feature"><h3>Carpeta Favoritos</h3><p>Reúne los archivos y carpetas que quieres tener a mano.</p></li>
+        <li class="feature"><h3>Resumen del almacenamiento</h3><p>Consulta cuánto espacio ocupan documentos, imágenes, audio y video.</p></li>
+        <li class="feature"><h3>Transferencias por Wi-Fi</h3><p>Transfiere archivos entre el teléfono y la PC en tu red local mediante FTPS.</p></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="support" id="soporte">
+    <div class="wrap support-inner">
+      <h2>Soporte de Nexo Explorer</h2>
+      <p>Escríbenos si necesitas ayuda con la aplicación.</p>
+      <div class="support-links">
+        <a class="text-link" href="mailto:nexoexplorer.support@gmail.com">Contactar con soporte</a>
+        <a class="text-link" href="https://nexoexplorersupport.github.io/nexo-privacy-policy/">Política de privacidad</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
