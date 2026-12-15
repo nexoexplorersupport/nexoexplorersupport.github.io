@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nexo Explorer para Android. Organiza archivos y favoritos, abre documentos, reproduce música y video y transfiere archivos por Wi-Fi.">
+  <meta name="description" data-i18n-content="description" content="Nexo Explorer for Android. Organize files and favorites, open documents, play music and videos, and transfer files over Wi-Fi.">
   <meta name="theme-color" content="#f8f8f3">
-  <title>Nexo Explorer · Gestor de archivos para Android</title>
+  <title data-i18n="pageTitle">Nexo Explorer · File manager for Android</title>
   <link rel="icon" href="assets/nexo-icon.png" type="image/png">
+  <script src="translations.js" defer></script>
   <style>
     :root {
       color-scheme: light;
@@ -26,6 +27,10 @@
     a:focus-visible { outline: 3px solid #7e53dd; outline-offset: 5px; }
     img { display: block; max-width: 100%; }
     h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+    :lang(ar) :is(h1, h2, h3, .platform),
+    :is(:lang(hi), :lang(ja), :lang(ko), :lang(zh)) :is(h1, h2, h3) { letter-spacing: normal; }
+    :lang(ar) :is(h1, h2), :lang(hi) :is(h1, h2) { line-height: 1.14; }
     section[id] { scroll-margin-top: 1rem; }
 
     .wrap { width: min(100% - clamp(2rem, 9vw, 9rem), 78rem); margin-inline: auto; }
@@ -61,6 +66,7 @@
       letter-spacing: -.071em;
     }
     h1 span { display: block; color: var(--blue); }
+    h1 .headline-start { color: inherit; }
     .intro { max-width: 32rem; margin-top: 1.6rem; color: var(--muted); font-size: clamp(1.075rem, 1.65vw, 1.28rem); line-height: 1.6; }
     .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.8rem; }
     .button {
@@ -124,7 +130,7 @@
       border-bottom: 1px solid var(--line);
     }
     .feature { padding: 1.85rem 1.65rem 2rem; }
-    .feature:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line); }
+    .feature:not(:nth-child(3n + 1)) { border-inline-start: 1px solid var(--line); }
     .feature:nth-child(n + 4) { border-top: 1px solid var(--line); }
     .feature h3 { display: flex; align-items: baseline; gap: .66rem; font-size: 1.2rem; line-height: 1.35; letter-spacing: -.025em; }
     .feature h3::before {
@@ -135,7 +141,7 @@
       border-radius: .15rem;
       background: var(--accent, var(--blue));
     }
-    .feature p { margin: .55rem 0 0 1.3rem; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+    .feature p { margin-block-start: .55rem; margin-inline-start: 1.3rem; color: var(--muted); font-size: 1rem; line-height: 1.55; }
     .feature:nth-child(2) { --accent: #8b42bf; }
     .feature:nth-child(3) { --accent: #087b69; }
     .feature:nth-child(4) { --accent: #aa6900; }
@@ -165,15 +171,15 @@
       .phone { width: min(53%, 15rem); }
       .features { padding-block: 2.7rem 3.5rem; }
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .feature:not(:nth-child(3n + 1)) { border-left: 0; }
-      .feature:nth-child(even) { border-left: 1px solid var(--line); }
+      .feature:not(:nth-child(3n + 1)) { border-inline-start: 0; }
+      .feature:nth-child(even) { border-inline-start: 1px solid var(--line); }
       .feature:nth-child(n + 3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 28rem) {
       .header { align-items: flex-start; flex-direction: column; justify-content: center; gap: .6rem; padding-block: .75rem; }
       .brand img { width: 1.75rem; height: 1.75rem; }
       .feature-grid { grid-template-columns: 1fr; }
-      .feature:nth-child(even) { border-left: 0; }
+      .feature:nth-child(even) { border-inline-start: 0; }
       .feature + .feature { border-top: 1px solid var(--line); }
       .feature { padding: 1.15rem .1rem 1.3rem; }
     }
@@ -182,47 +188,47 @@
 <body>
   <header class="wrap header" id="inicio">
     <a class="brand" href="#inicio"><img src="assets/nexo-icon.png" width="34" height="34" alt="">Nexo Explorer</a>
-    <nav class="nav" aria-label="Navegación principal">
-      <a href="#funciones">Funciones</a>
-      <a href="#soporte">Soporte</a>
-      <a href="https://nexoexplorersupport.github.io/nexo-privacy-policy/">Privacidad</a>
+    <nav class="nav" data-i18n-label="navigation" aria-label="Main navigation">
+      <a href="#funciones" data-i18n="featuresLink">Features</a>
+      <a href="#soporte" data-i18n="supportLink">Support</a>
+      <a href="https://nexoexplorersupport.github.io/nexo-privacy-policy/" data-i18n="privacyLink">Privacy</a>
     </nav>
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="titulo">
       <div class="hero-copy">
-        <p class="platform">Gestor de archivos para Android</p>
-        <h1 id="titulo">Tus archivos, <span>a tu manera.</span></h1>
-        <p class="intro">Organiza tus carpetas, guarda tus favoritos y abre documentos, fotos, música y video desde Nexo Explorer.</p>
+        <p class="platform" data-i18n="platform">File manager for Android</p>
+        <h1 id="titulo"><span class="headline-start" data-i18n="headline">Your files,</span> <span data-i18n="headlineAccent">your way.</span></h1>
+        <p class="intro" data-i18n="intro">Organize folders, save favorites, and open documents, photos, music, and videos in Nexo Explorer.</p>
         <div class="actions">
-          <a class="button" href="https://play.google.com/store/apps/details?id=com.osval.nexoexplorer"><span class="play" aria-hidden="true"></span>Ver en Google Play</a>
-          <a class="text-link" href="#funciones">Ver funciones</a>
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.osval.nexoexplorer"><span class="play" aria-hidden="true"></span><span data-i18n="getApp">View on Google Play</span></a>
+          <a class="text-link" href="#funciones" data-i18n="viewFeatures">View features</a>
         </div>
       </div>
       <figure class="visual">
-        <div class="phone"><img src="assets/nexo-library.jpg" width="1080" height="2340" fetchpriority="high" alt="Pantalla de Nexo Explorer con el resumen del almacenamiento y las carpetas de la biblioteca, incluida Favoritos."></div>
+        <div class="phone"><img src="assets/nexo-library.jpg" width="1080" height="2340" fetchpriority="high" data-i18n-alt="screenshot" alt="Nexo Explorer showing the storage overview and library folders, including Favorites."></div>
       </figure>
     </section>
 
     <section class="features" id="funciones" aria-labelledby="titulo-funciones">
-      <h2 id="titulo-funciones">Funciones de Nexo Explorer</h2>
+      <h2 id="titulo-funciones" data-i18n="featuresTitle">Nexo Explorer features</h2>
       <ul class="feature-grid">
-        <li class="feature"><h3>Explorador de archivos</h3><p>Busca, copia, mueve y organiza archivos y carpetas del teléfono.</p></li>
-        <li class="feature"><h3>Visores integrados</h3><p>Abre imágenes y documentos como PDF desde el explorador.</p></li>
-        <li class="feature"><h3>Audio y video</h3><p>Reproduce música y videos guardados en el dispositivo.</p></li>
-        <li class="feature"><h3>Carpeta Favoritos</h3><p>Reúne los archivos y carpetas que quieres tener a mano.</p></li>
-        <li class="feature"><h3>Resumen del almacenamiento</h3><p>Consulta cuánto espacio ocupan documentos, imágenes, audio y video.</p></li>
-        <li class="feature"><h3>Transferencias por Wi-Fi</h3><p>Transfiere archivos entre el teléfono y la PC en tu red local mediante FTPS.</p></li>
+        <li class="feature"><h3 data-i18n="filesTitle">File explorer</h3><p data-i18n="filesText">Find, copy, move, and organize files and folders on your phone.</p></li>
+        <li class="feature"><h3 data-i18n="viewersTitle">Built-in viewers</h3><p data-i18n="viewersText">Open and edit images and documents, such as PDFs, directly from the file explorer.</p></li>
+        <li class="feature"><h3 data-i18n="mediaTitle">Audio and video</h3><p data-i18n="mediaText">Play music and videos saved on your device in the background and with the screen off.</p></li>
+        <li class="feature"><h3 data-i18n="favoritesTitle">Favorites folder</h3><p data-i18n="favoritesText">Keep the files and folders you use most within easy reach.</p></li>
+        <li class="feature"><h3 data-i18n="storageTitle">Storage overview</h3><p data-i18n="storageText">Quickly see how much space documents, images, audio, and video take up.</p></li>
+        <li class="feature"><h3 data-i18n="transferTitle">Wi-Fi transfers</h3><p data-i18n="transferText">Transfer files between your phone and PC over your local network using FTPS.</p></li>
       </ul>
     </section>
   </main>
   <footer class="support" id="soporte">
     <div class="wrap support-inner">
-      <h2>Soporte de Nexo Explorer</h2>
-      <p>Escríbenos si necesitas ayuda con la aplicación.</p>
+      <h2 data-i18n="supportTitle">Nexo Explorer support</h2>
+      <p data-i18n="supportText">Email us if you need help with the app.</p>
       <div class="support-links">
-        <a class="text-link" href="mailto:nexoexplorer.support@gmail.com">Contactar con soporte</a>
-        <a class="text-link" href="https://nexoexplorersupport.github.io/nexo-privacy-policy/">Política de privacidad</a>
+        <a class="text-link" href="mailto:nexoexplorer.support@gmail.com" data-i18n="contact">Contact support</a>
+        <a class="text-link" href="https://nexoexplorersupport.github.io/nexo-privacy-policy/" data-i18n="privacyPolicy">Privacy Policy</a>
       </div>
     </div>
   </footer>
