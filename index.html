@@ -147,6 +147,38 @@
     .feature:nth-child(5) { --accent: #b44a58; }
     .feature:nth-child(6) { --accent: #3d6485; }
 
+    .demo { padding-block-end: clamp(2.7rem, 7vw, 5.25rem); }
+    .demo-languages:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-block-end: .75rem;
+    }
+    .demo-languages button {
+      min-height: 2.75rem;
+      padding-inline: .95rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: transparent;
+      color: var(--blue);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .demo-languages button[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+    .demo video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: clamp(.8rem, 2vw, 1.65rem);
+      background: #111d35;
+    }
+
     .support { background: #111d35; color: #f7f8ff; }
     .support-inner { padding-block: clamp(2.4rem, 6vw, 4rem); }
     .support h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); }
@@ -220,6 +252,17 @@
         <li class="feature"><h3 data-i18n="transferTitle">Wi-Fi transfers</h3><p data-i18n="transferText">Transfer files between your phone and PC over your local network using FTPS.</p></li>
       </ul>
     </section>
+    <div class="demo" id="video">
+      <div class="demo-languages" hidden>
+        <button type="button" lang="en" aria-pressed="true" aria-controls="demo-player" data-label="Nexo Explorer demo in English">English</button>
+        <button type="button" lang="es" aria-pressed="false" aria-controls="demo-player" data-label="Demostración de Nexo Explorer en español">Español</button>
+        <button type="button" lang="pt" aria-pressed="false" aria-controls="demo-player" data-label="Demonstração do Nexo Explorer em português">Português</button>
+      </div>
+      <video width="1920" height="1080" controls playsinline preload="none"
+        id="demo-player" poster="assets/nexo-explorer-demo-en.jpg" lang="en" aria-label="Nexo Explorer demo in English">
+        <source src="assets/nexo-explorer-demo-en.mp4" type="video/mp4">
+      </video>
+    </div>
   </main>
   <footer class="support" id="soporte">
     <div class="wrap support-inner">
@@ -231,5 +274,27 @@
       </div>
     </div>
   </footer>
+  <script>
+    const demoPlayer = document.querySelector("#demo-player");
+    const demoLanguages = document.querySelector(".demo-languages");
+
+    demoLanguages.addEventListener("click", (event) => {
+      const choice = event.target.closest("button[lang]");
+      if (!choice || choice.lang === demoPlayer.lang) return;
+
+      const asset = `assets/nexo-explorer-demo-${choice.lang}`;
+      demoPlayer.pause();
+      demoPlayer.poster = `${asset}.jpg`;
+      demoPlayer.src = `${asset}.mp4`;
+      demoPlayer.lang = choice.lang;
+      demoPlayer.setAttribute("aria-label", choice.dataset.label);
+
+      for (const button of demoLanguages.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button === choice));
+      }
+    });
+
+    demoLanguages.hidden = false;
+  </script>
 </body>
 </html>
